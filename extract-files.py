@@ -45,9 +45,6 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(r'(fdSupport += )TRUE;', r'\1FALSE;'),
     'odm/etc/init/init.camera_process.rc': blob_fixup()
         .regex_replace('    delete_recursion', '    #delete_recursion'),
-    'odm/etc/init/vendor.oplus.hardware.cryptoeng@1.0-service_FDE.rc': blob_fixup()
-        # Drop the SM6450-only shell if/fi block, which is not valid init syntax
-        .regex_replace(r' +if \[.*\n(?: +(?:copy|chmod|chown) .*\n)* +fi\n', ''),
     (
         'odm/lib64/libAlgoProcess.so',
         'odm/lib64/libEIS.so',
@@ -69,12 +66,6 @@ blob_fixups: blob_fixups_user_type = {
     'odm/lib64/soundfx/libOplusSpatializerAidl.so': blob_fixup()
         .add_needed('libbase.so')
         .patch_file('blob-patches/libOplusSpatializerAidl.py'),
-    (
-        'odm/lib64/camera.oemlayer.healthmonitor.so',
-        'odm/lib64/camera.oemlayer.logger.so',
-        'odm/lib64/camera.oemlayer.uilayer.so',
-    ): blob_fixup()
-        .replace_needed('vendor.oplus.hardware.charger-V8-ndk.so', 'vendor.oplus.hardware.charger-V9-ndk.so'),
     'odm/vendor/etc/wifi/WCNSS_qcom_cfg.ini': blob_fixup()
         .regex_replace(r'(wlm_latency_flags_ultralow =)0x180c83', r'\g<1>0x180c82'),
     'vendor/etc/libnfc-nci.conf': blob_fixup()
