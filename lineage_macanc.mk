@@ -22,8 +22,8 @@ PRODUCT_MODEL := PLR110
 PRODUCT_GMS_CLIENTID_BASE := android-oneplus
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="qssi-user 17 CP2A.260605.016 1793803808870 release-keys" \
-    BuildFingerprint=OnePlus/PLR110/OP6117L1:17/CP2A.260605.016/B.17372f8_f96398_f60da4:user/release-keys \
+    BuildDesc="qssi-user 17 CP2A.260605.016 1796396643660 release-keys" \
+    BuildFingerprint=OnePlus/PLR110/OP6117L1:17/CP2A.260605.016/B.1b7c8c6_be2fe7_bbbd4f:user/release-keys \
     DeviceName=OP6117L1 \
     DeviceProduct=PLR110 \
     SystemDevice=OP6117L1 \
